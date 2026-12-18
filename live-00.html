@@ -1,0 +1,378 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-Tnbxw5KYiwbqRgNUngxmpj8fXyNunPtVsZO0dkjXgTg=';connect-src https://raw.githubusercontent.com/ofirbh91/kitty-studio-progress/progress-data/;base-uri 'none';form-action 'none'"><title>Kitty Studio · התקדמות הפיתוח</title><style>
+*{box-sizing:border-box}body{margin:0;background:#100d0e;color:#faf2ec;font:17px/1.5 Arial,sans-serif}main{max-width:770px;margin:auto;padding:30px 18px}nav,li{display:flex;justify-content:space-between;align-items:center;gap:14px}nav{padding-bottom:18px;border-bottom:1px solid #53383d}em{font:italic bold 25px Georgia}a,.mono{color:#ffacb9;text-underline-offset:4px}a{display:inline-block;padding:9px 0}h1{font-size:clamp(28px,5vw,38px);margin:30px 0 0}h2{font-size:22px;margin:30px 0 10px}p,li,b,footer{color:#d4c4c7;font-size:15px}progress{height:10px;width:100%;accent-color:#d54c66;border:0;display:block;margin:14px 0}progress::-webkit-progress-bar{background:#4a3338;border-radius:6px}progress::-webkit-progress-value{background:#e5647d;border-radius:6px}details{border-top:1px solid #48373a}summary{cursor:pointer;font-weight:700;padding:16px 0}summary b{float:left;font-weight:400}ul{padding:0;margin:0;background:#21191b;border-radius:9px;overflow:hidden}li{padding:14px 17px}li+li{border-top:1px solid #433237}span{display:block;color:#fff3f0;font-size:17px}.mono{font:14px monospace}strong{min-width:70px;text-align:left;max-width:120px}.DONE{color:#9cd7b0}.IN_DEV,.IN_QA,.QA_PASS{color:#ffadbf}.CHANGES_REQUESTED,.BLOCKED{color:#f9cf84}footer{margin:18px 0;padding-top:12px;border-top:1px solid #48373a}details[open]{padding-bottom:14px}@media(max-width:460px){li{padding:10px;font-size:13px}span{font-size:16px}summary{font-size:15px}summary b{font-size:13px}em{font-size:21px}}
+
+.agent-panel{margin:20px 0 26px;padding:clamp(14px,3vw,21px);border:1px solid #62444b;border-radius:12px;background:linear-gradient(148deg,#261a1e,#171214 70%);min-width:0}
+.agent-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #50363d}
+.agent-heading h2{margin:0;color:#fff3ef;font-size:clamp(21px,4vw,25px);line-height:1.2}
+.agent-heading p{margin:3px 0 0;color:#e1c4c8;font-size:13px}
+.agent-heading button{min-height:44px;padding:8px 13px;border:1px solid #a96d7b;border-radius:6px;background:#472830;color:#fff1ef;font:inherit;font-size:14px;cursor:pointer;flex-shrink:0}
+.agent-heading button:hover{background:#633540}.agent-heading button:focus-visible{outline:2px solid #ffe9e4;outline-offset:3px}
+.agent-heading [hidden],.agent-footer [hidden],.agent-footer p:empty{display:none}
+.agent-summary{margin:12px 0;color:#e0cbcf;font-size:13px;overflow-wrap:anywhere}
+.agent-summary strong{color:#fff2ef;font-size:15px;min-width:0;text-align:start;max-width:none}
+.agent-summary span{font-size:13px;color:#e0cbcf}.agent-summary .agent-stale{display:none;color:#ffd391;font-weight:700}
+#agent-report[data-stale] .agent-stale{display:block}#agent-report[data-stale] .agent-status{color:#e0cbcf}
+.agent-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:none;gap:8px;border-radius:0;overflow:visible}
+.agent-cards>li{display:block;padding:10px;border:1px solid #513a40;border-radius:7px;background:#21191c;min-width:0;overflow-wrap:anywhere}
+.agent-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:8px;row-gap:1px}
+.agent-card h3{margin:0;color:#fff2ef;font-size:14px;font-weight:700}.agent-id{font:11px/1.4 monospace;color:#e3bdc4;direction:ltr}
+.agent-card p{margin:3px 0;font-size:13px}.agent-card .agent-status{font-size:12px;font-weight:700;margin:5px 0;color:#d8c6ca}
+.agent-card[data-status="active"] .agent-status{color:#a9e6bd}.agent-card[data-status="qa"] .agent-status{color:#ffd0df}.agent-card[data-status="waiting"] .agent-status{color:#ffd391}
+.agent-status::before{content:"";display:inline-block;margin-inline-end:6px;width:6px;height:6px;border-radius:50%;vertical-align:middle;background:currentColor}
+.agent-task{color:#ffddd9}.agent-activity{color:#e4d0d3}.agent-footer p{margin:8px 0 0;font-size:12px;color:#e0cbcf}
+@media(max-width:640px){.agent-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.agent-cards{grid-template-columns:minmax(0,1fr)}.agent-heading{flex-wrap:wrap}.agent-heading button{min-width:110px}}
+
+
+#board-tests:not(:empty){margin:18px 0 24px;padding:clamp(14px,3vw,22px);border:1px solid #62444b;border-radius:12px;background:#21171b}
+#board-tests h2{margin:0;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#board-tests h2 b{color:#ffc1cf;font-size:14px}
+#board-tests p{margin:10px 0;font-size:14px;line-height:1.65}
+#board-tests .test-current{color:#ffe8ec;background:#3a222b;padding:10px 12px;border-radius:7px;font-size:16px}
+#board-tests progress{margin:0;height:8px}
+#board-tests summary,#board-tests li{display:flex;gap:5px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 2px}
+#board-tests summary{cursor:pointer;min-height:44px}
+#board-tests summary span{font-weight:bold}
+#board-tests summary span:before{content:"＋";color:#ffb6c7;margin-inline-end:6px}
+#board-tests details[open] summary span:before{content:"−"}
+#board-tests li{border:0;border-top:1px solid #493239;background:none}
+#board-tests b{font-size:13px;white-space:nowrap}
+#board-tests span{font-size:15px;overflow-wrap:anywhere}
+#board-tests .READY{color:#cebbc1}
+
+html{overflow-anchor:none}.desktop-previews{margin-block:24px}
+#progress-generated{margin:6px 0 10px;font-size:13px}#progress-generated .board-stale{display:none;color:#ffd391;font-weight:700}
+#release-status{margin:24px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+#release-status h2{grid-column:1/-1;margin:0}#release-status div{padding:12px 16px;border:1px solid #62444b;border-radius:12px;background:#21171b}
+#release-status h3{margin:4px 0}#release-status p{margin:6px 0}#release-status bdi{overflow-wrap:anywhere}
+[data-board-stale] #progress-generated .board-stale{display:block}[data-disconnected] #agent-message{color:#ffd391}
+summary:focus-visible{outline:2px solid #ffe9e4;outline-offset:2px}
+@media(max-width:460px){main{padding:20px 13px}summary{min-height:44px}}
+li[id^="progress-row-"]{padding:0;display:block}
+li>details,li>details[open]{border:0;padding:0;overflow-wrap:anywhere}
+li>details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:4px 12px;
+ list-style:none;padding:14px 16px;font-weight:400;border-radius:6px;outline-offset:-3px}
+li>details>summary::-webkit-details-marker{display:none}
+li>details>summary::after{content:"";grid-area:1/3;justify-self:center;width:7px;height:7px;
+ border:solid #ffb4c3;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+li>details[open]>summary::after{transform:rotate(225deg)}
+li>details[open],li>details>summary:hover{background:#302126}
+li>details>summary:focus-visible{outline-offset:-3px}
+.task-meta,.task-step{font-size:13px;color:#dec8cd}
+.task-title,.task-step{grid-column:1/-1}
+.task-title{font-weight:bold}
+li>details strong{font-size:14px;min-width:0;text-align:end}
+.task-step{display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap}
+.task-step progress{display:block;margin:0;height:6px;max-width:160px;flex:1 0 65px;border-radius:0;
+ mask:repeating-linear-gradient(to left,#000 0 calc(25% - 3px),transparent calc(25% - 3px) 25%)}
+.task-step progress::-webkit-progress-bar{border-radius:0;background:#63474e}
+.task-step progress::-webkit-progress-value{border-radius:0;background:#ff9db1}
+.DONE~.task-step progress::-webkit-progress-value{background:#9cd7b0}
+.task-step progress::-moz-progress-bar{background:#ff9db1}
+.DONE~.task-step progress::-moz-progress-bar{background:#9cd7b0}
+li>details>p{margin:0;padding:0 16px 16px;font-size:16px;line-height:1.65;color:#f6e7e4}
+details.agent-task{border-top:1px solid #50363d;margin:7px -5px 0}
+.agent-task>summary{padding:8px 5px;gap:4px;grid-template-columns:minmax(0,1fr) 16px}
+.agent-task>summary::after{grid-column:2}
+.agent-task .task-title,.agent-task .task-meta,.agent-task strong,.agent-task .mono{font-size:13px}
+.agent-task strong{grid-column:1/-1;text-align:start}
+.agent-task .task-step{gap:6px;font-size:12px}
+.agent-task p{padding:0 6px 8px;color:#fae9e8;font-size:14px}
+@media(max-width:460px){li:not(.agent-card)>details>summary{padding:12px;column-gap:7px}li>details>p{padding:0 12px 14px}}
+</style></head><body><main data-progress-snapshot="1" data-generated-at="2026-12-18T11:12:44.296Z"><nav><em dir="ltr">Kitty Studio</em></nav>
+<h1>תכנית העבודה הנוכחית · גרסה 3</h1>
+<section id="board-tests" aria-label="מעקב בדיקות"></section>
+<section class="agent-panel" aria-labelledby="agent-title">
+    <div class="agent-heading"><div><h2 id="agent-title">צוות העבודה</h2><p>מצב לפי הדיווח האחרון</p></div>
+      <button type="button" id="agent-refresh" aria-controls="agent-report project-progress-bar board-active board-milestones" hidden>רענון הלוח</button></div>
+    <div id="agent-report">
+    <p class="agent-summary">
+      <strong>4 מתוך 6 בעבודה או בבדיקות</strong>
+      <span class="agent-timestamp">דיווח מ־<time data-agent-time datetime="2026-12-18T11:12:36.480Z">18.12.2026, 13:12:36</time> (שעון ישראל)</span>
+      <span class="agent-stale">הדיווח התיישן. המצב הנוכחי אינו ידוע.</span>
+      
+      <span>הספירה כוללת את מנהל הצוות כשדווח שהוא בעבודה או בבדיקות.</span>
+    </p>
+      <ul class="agent-cards" aria-label="דיווח לכל חבר צוות"><li class="agent-card" data-status="active">
+    <div class="agent-card-top"><h3>מנהל הצוות</h3></div>
+    <p class="agent-status">בעבודה</p>
+    
+    
+  </li><li class="agent-card" data-status="waiting">
+    <div class="agent-card-top"><h3>פיתוח האתר</h3></div>
+    <p class="agent-status">בהמתנה</p>
+    <details class="agent-task" id="agent-work-web-M11-T08"><summary><span class="task-meta"><bdi class="mono">M11-T08</bdi></span><strong class="IN_QA">בבדיקה עצמאית</strong><span class="task-title">טעינה מהירה יותר של האתר</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>טוענים את העבודות והפעולות הראשיות כבר בפתיחת הדף, מתאימים את הפריסה לרוחבי מסך שונים ובודקים חדות ונגישות.</p></details>
+    
+  </li><li class="agent-card" data-status="active">
+    <div class="agent-card-top"><h3>פיתוח הסטודיו</h3></div>
+    <p class="agent-status">בעבודה</p>
+    <details class="agent-task" id="agent-work-studio-M11-T10"><summary><span class="task-meta"><bdi class="mono">M11-T10</bdi></span><strong class="IN_DEV">בפיתוח</strong><span class="task-title">מעבר מהיר בין תיבות הפניות</span><span class="task-step"><progress max="4" value="1" aria-hidden="true"></progress>שלב 1 מתוך 4</span></summary><p>מעבר בין פניות קעקוע לשאלות על ציורים מביא נתונים עדכניים בבקשה אחת. הסטודיו ננעל כשצריך לאמת מחדש את הגישה.</p></details>
+    
+  </li><li class="agent-card" data-status="waiting">
+    <div class="agent-card-top"><h3>שרת ונתונים</h3></div>
+    <p class="agent-status">בהמתנה</p>
+    <details class="agent-task" id="agent-work-server-M11-T09"><summary><span class="task-meta"><bdi class="mono">M11-T09</bdi></span><strong class="READY">בתור</strong><span class="task-title">צמצום ההמתנה לקריאות שרת</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>מצמצמים את מספר ההמתנות לשרת ולמסד הנתונים, תוך שמירה על בדיקות תוקף ההתחברות והרשאות הפרסום.</p></details>
+    
+  </li><li class="agent-card" data-status="active">
+    <div class="agent-card-top"><h3>תשתית וכלים</h3></div>
+    <p class="agent-status">בעבודה</p>
+    <details class="agent-task" id="agent-work-platform-M11-T12"><summary><span class="task-meta"><bdi class="mono">M11-T12</bdi></span><strong class="IN_DEV">בפיתוח</strong><span class="task-title">מעבר ענפים ועדכון מקומי</span><span class="task-step"><progress max="4" value="1" aria-hidden="true"></progress>שלב 1 מתוך 4</span></summary><p>מתרגלים מעבר ענפים במאגר מקומי מבודד ועדכון בטוח של שני היישומים אחרי שינוי בענף הפיתוח.</p></details>
+    
+  </li><li class="agent-card" data-status="qa">
+    <div class="agent-card-top"><h3>בדיקות עצמאיות</h3></div>
+    <p class="agent-status">בבדיקות</p>
+    <details class="agent-task" id="agent-work-qa-M11-T08"><summary><span class="task-meta"><bdi class="mono">M11-T08</bdi></span><strong class="IN_QA">בבדיקה עצמאית</strong><span class="task-title">טעינה מהירה יותר של האתר</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>טוענים את העבודות והפעולות הראשיות כבר בפתיחת הדף, מתאימים את הפריסה לרוחבי מסך שונים ובודקים חדות ונגישות.</p></details>
+    
+  </li></ul>
+    </div>
+    <div class="agent-footer">
+      <p id="agent-checked" hidden>בדיקה אחרונה ב־<time></time> (שעון ישראל)</p>
+      <p id="agent-message" role="status" aria-live="polite" aria-atomic="true"></p>
+      <noscript><p>אפשר לרענן את הדף כדי לקבל את העדכונים האחרונים.</p></noscript>
+    </div>
+  </section>
+<section id="release-status" aria-label="מצב גרסאות"><h2>מצב גרסאות</h2><div><h3>סביבת בדיקות</h3><p><strong>ממתינה לבדיקות הקידום</strong></p>
+      <p>אתר הלקוחות · טרם אומת | סטודיו · טרם אומת</p>
+      <p>גרסה שאושרה לקידום · טרם אומתה | גרסה פעילה · טרם אומתה</p>
+      <p>משך בדיקות · טרם נמדד</p>
+      <p>עדכון תקין אחרון · טרם התקבל</p></div><div><h3>סביבת ייצור</h3><p><strong>כבויה</strong></p>
+      <p>אתר הלקוחות · טרם אומת | סטודיו · טרם אומת</p>
+      <p>גרסה שאושרה לקידום · טרם אומתה | גרסה פעילה · טרם אומתה</p>
+      <p>משך בדיקות · טרם נמדד</p>
+      <p>עדכון תקין אחרון · טרם התקבל</p></div></section>
+<p id="project-progress">הושלמו 6 מתוך 14 משימות · גרסה 441 של הלוח</p><progress id="project-progress-bar" aria-label="משימות שהושלמו" value="6" max="14"></progress>
+<p id="progress-generated">התצוגה נוצרה ב־<time datetime="2026-12-18T11:12:44.296Z">18.12.2026, 13:12:44</time> (שעון ישראל)<span class="board-stale">התצוגה נוצרה לפני יותר מחמש דקות.</span></p>
+<p>לחיצה על משימה פותחת את התיאור שלה. המד מציג את השלב הנוכחי מתוך ארבעה — פיתוח, בדיקה עצמאית, סקירה סופית והשלמה. משימה שחוזרת לתיקון עוברת שוב לפיתוח.</p>
+<p>הלוח מציג את משימות תכנית גרסה 3 ואת בדיקות הקבלה הקשורות אליהן.</p>
+
+<div id="board-active"><h2>כעת בטיפול לפי לוח המשימות</h2><ul><li id="progress-row-active-M11-T01"><details><summary><span class="task-meta"><bdi class="mono">M11-T01</bdi> · תשתיות</span><strong class="BLOCKED">ממתין לפתרון</strong><span class="task-title">אימות הגישה וההגדרות בענן</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>שתי גרסאות הבדיקה הפרטיות פעילות ב־HTTPS. נבדקו חסימת גישה אנונימית וטעינת מסך הכניסה לניהול. בדיקות הטפסים מהנייד עדיין פתוחות.</p></details></li><li id="progress-row-active-M11-T08"><details><summary><span class="task-meta"><bdi class="mono">M11-T08</bdi> · אתר הלקוחות</span><strong class="IN_QA">בבדיקה עצמאית</strong><span class="task-title">טעינה מהירה יותר של האתר</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>טוענים את העבודות והפעולות הראשיות כבר בפתיחת הדף, מתאימים את הפריסה לרוחבי מסך שונים ובודקים חדות ונגישות.</p></details></li><li id="progress-row-active-M11-T10"><details><summary><span class="task-meta"><bdi class="mono">M11-T10</bdi> · אפליקציית הסטודיו</span><strong class="IN_DEV">בפיתוח</strong><span class="task-title">מעבר מהיר בין תיבות הפניות</span><span class="task-step"><progress max="4" value="1" aria-hidden="true"></progress>שלב 1 מתוך 4</span></summary><p>מעבר בין פניות קעקוע לשאלות על ציורים מביא נתונים עדכניים בבקשה אחת. הסטודיו ננעל כשצריך לאמת מחדש את הגישה.</p></details></li><li id="progress-row-active-M11-T12"><details><summary><span class="task-meta"><bdi class="mono">M11-T12</bdi> · תשתיות</span><strong class="IN_DEV">בפיתוח</strong><span class="task-title">מעבר ענפים ועדכון מקומי</span><span class="task-step"><progress max="4" value="1" aria-hidden="true"></progress>שלב 1 מתוך 4</span></summary><p>מתרגלים מעבר ענפים במאגר מקומי מבודד ועדכון בטוח של שני היישומים אחרי שינוי בענף הפיתוח.</p></details></li></ul></div>
+<div id="board-design"></div>
+<div id="board-milestones"><details id="milestone-M11" open><summary><bdi class="mono">M11</bdi> פריסה ואימות בסביבת הבדיקות <b>6 מתוך 14</b></summary><ul><li id="progress-row-M11-M11-T01"><details><summary><span class="task-meta"><bdi class="mono">M11-T01</bdi> · תשתיות</span><strong class="BLOCKED">ממתין לפתרון</strong><span class="task-title">אימות הגישה וההגדרות בענן</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>שתי גרסאות הבדיקה הפרטיות פעילות ב־HTTPS. נבדקו חסימת גישה אנונימית וטעינת מסך הכניסה לניהול. בדיקות הטפסים מהנייד עדיין פתוחות.</p></details></li><li id="progress-row-M11-M11-T02"><details><summary><span class="task-meta"><bdi class="mono">M11-T02</bdi> · שרת</span><strong class="DONE">הושלם</strong><span class="task-title">הכנת נתוני דמה וכניסה מאובטחת</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>מסד הבדיקות חובר עם נתוני דמה בלבד. נבדק שרק חשבון הניהול המיועד מקבל הרשאה עם אימות דו־שלבי.</p></details></li><li id="progress-row-M11-M11-T04"><details><summary><span class="task-meta"><bdi class="mono">M11-T04</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">הגנה על קישורי האתר לבודקים</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>נוודא שפתיחת קישור ישיר ליצירה או לגלריה לא תפעיל קריאה למסד הנתונים לפני בדיקת הסיסמה. אין צורך בחשבון לבודקים.</p></details></li><li id="progress-row-M11-M11-T03"><details><summary><span class="task-meta"><bdi class="mono">M11-T03</bdi> · תשתיות</span><strong class="READY">בתור</strong><span class="task-title">בדיקה מקצה לקצה בענן</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>פתיחת שתי הכתובות המוגנות בנייד ושליחת פנייה מכל סוג. ננסה שוב לאחר ניתוק ונבדוק שמתקבלת פנייה אחת בלבד בלי יצירת תור.</p></details></li><li id="progress-row-M11-M11-T05"><details><summary><span class="task-meta"><bdi class="mono">M11-T05</bdi> · אפליקציית הסטודיו</span><strong class="DONE">הושלם</strong><span class="task-title">קיצור הכניסה לסטודיו</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>מקצרים את הכניסה לממשק הניהול. מציגים את טופס הכניסה מיד ומצמצמים בקשות חוזרות תוך שמירה על האימות הדו־שלבי.</p></details></li><li id="progress-row-M11-M11-T06"><details><summary><span class="task-meta"><bdi class="mono">M11-T06</bdi> · שרת</span><strong class="DONE">הושלם</strong><span class="task-title">ייעול בדיקות ההרשאה בשרת</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>מצמצמים פניות מיותרות למסד הנתונים בזמן כניסה ופתיחת מסכי הניהול. בודקים שההרשאות וזמני התפוגה נשמרים.</p></details></li><li id="progress-row-M11-M11-T07"><details><summary><span class="task-meta"><bdi class="mono">M11-T07</bdi> · תשתיות</span><strong class="DONE">הושלם</strong><span class="task-title">התאמת הגישה לסביבת הבדיקות</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>מסלולי הכניסה החדשים פעילים בסביבת הבדיקות. נבדקו דרישת הסיסמה באתר, טעינת הכניסה לניהול וחסימת נתונים למבקרים לא מזוהים.</p></details></li><li id="progress-row-M11-M11-T08"><details><summary><span class="task-meta"><bdi class="mono">M11-T08</bdi> · אתר הלקוחות</span><strong class="IN_QA">בבדיקה עצמאית</strong><span class="task-title">טעינה מהירה יותר של האתר</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>טוענים את העבודות והפעולות הראשיות כבר בפתיחת הדף, מתאימים את הפריסה לרוחבי מסך שונים ובודקים חדות ונגישות.</p></details></li><li id="progress-row-M11-M11-T09"><details><summary><span class="task-meta"><bdi class="mono">M11-T09</bdi> · שרת</span><strong class="READY">בתור</strong><span class="task-title">צמצום ההמתנה לקריאות שרת</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>מצמצמים את מספר ההמתנות לשרת ולמסד הנתונים, תוך שמירה על בדיקות תוקף ההתחברות והרשאות הפרסום.</p></details></li><li id="progress-row-M11-M11-T10"><details><summary><span class="task-meta"><bdi class="mono">M11-T10</bdi> · אפליקציית הסטודיו</span><strong class="IN_DEV">בפיתוח</strong><span class="task-title">מעבר מהיר בין תיבות הפניות</span><span class="task-step"><progress max="4" value="1" aria-hidden="true"></progress>שלב 1 מתוך 4</span></summary><p>מעבר בין פניות קעקוע לשאלות על ציורים מביא נתונים עדכניים בבקשה אחת. הסטודיו ננעל כשצריך לאמת מחדש את הגישה.</p></details></li><li id="progress-row-M11-M11-T11"><details><summary><span class="task-meta"><bdi class="mono">M11-T11</bdi> · תשתיות</span><strong class="DONE">הושלם</strong><span class="task-title">הפניה מהירה לדף הבית בעברית</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>אחרי אימות הגישה, מפנים את כתובת השורש ישירות לדף בעברית. בודקים שהקיצור שומר על פרטיות התוכן.</p></details></li><li id="progress-row-M11-M11-T12"><details><summary><span class="task-meta"><bdi class="mono">M11-T12</bdi> · תשתיות</span><strong class="IN_DEV">בפיתוח</strong><span class="task-title">מעבר ענפים ועדכון מקומי</span><span class="task-step"><progress max="4" value="1" aria-hidden="true"></progress>שלב 1 מתוך 4</span></summary><p>מתרגלים מעבר ענפים במאגר מקומי מבודד ועדכון בטוח של שני היישומים אחרי שינוי בענף הפיתוח.</p></details></li><li id="progress-row-M11-M11-T13"><details><summary><span class="task-meta"><bdi class="mono">M11-T13</bdi> · תשתיות</span><strong class="READY">בתור</strong><span class="task-title">קידום אוטומטי של גרסה בדוקה ל־UAT</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>מקדמים ל־UAT גרסת קוד מדויקת ושתי חבילות מזוהות אחרי בדיקות לשינוי ותרחישי קצה־לקצה מקומיים. מעבר לייצור ידרוש אישור בעלים.</p></details></li><li id="progress-row-M11-M11-T14"><details><summary><span class="task-meta"><bdi class="mono">M11-T14</bdi> · תשתיות</span><strong class="READY">בתור</strong><span class="task-title">פריסת שני היישומים ושחזור בטוח</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>מתרגלים פריסה משותפת לסטודיו ולאתר ובודקים שהגישה נשארת מוגנת אם רק יישום אחד עלה.</p></details></li></ul></details></div>
+<footer>עדכוני הלוח והצוות נבדקים אוטומטית כל 20 שניות בזמן צפייה. הבדיקות מתקיימות בסביבת הדגמה מקומית.</footer></main><script>(() => {
+function progressRefreshPath(url, hosted = false, hostedPath = '/kitty-tattoos/') {
+  const { protocol, hostname, port, pathname, search, username, password } = url;
+  if (username || password || (search && !(hosted && search === '?utm_source=chatgpt.com'))) return null;
+  if (hosted) return url.origin === 'https://ofirbh91.github.io' && pathname === hostedPath ? pathname : null;
+  return protocol === 'http:' && hostname === '127.0.0.1' && port === '3817' && pathname === '/progress' ? pathname : null;
+}
+function hostedRefreshSlot(now, interval) {
+  const slot = Math.floor(now / interval) % 20;
+  return 'live-' + String(slot).padStart(2, '0') + '.html';
+}
+(function refreshDashboard(interval, staleAge, hostedSource, hostedPath) {
+  const hosted = hostedSource !== null;
+  const path = progressRefreshPath(new URL(location.href), hosted, hostedPath);
+  if (path === null) return;
+  if (hosted && location.search) history.replaceState(history.state, '', path + location.hash);
+
+  const board = document.querySelector('main[data-progress-snapshot]');
+  const report = board.querySelector('#agent-report');
+  const refresh = board.querySelector('#agent-refresh');
+  const checked = board.querySelector('#agent-checked');
+  const generated = board.querySelector('#progress-generated');
+  const message = board.querySelector('#agent-message');
+  const clock = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', timeStyle: 'medium' });
+  const dateAndTime = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'medium' });
+  const allowedTags = new Set(['p', 'span', 'strong', 'time', 'ul', 'li', 'div', 'h2', 'h3', 'bdi', 'b', 'details', 'summary', 'progress']);
+  const allowedClasses = new Set([
+    'mono', 'DONE', 'IN_DEV', 'IN_QA', 'QA_PASS', 'READY', 'CHANGES_REQUESTED', 'BLOCKED', 'test-current',
+    'agent-summary', 'agent-timestamp', 'agent-stale', 'agent-cards', 'agent-card', 'agent-card-top',
+    'agent-id', 'agent-status', 'agent-task', 'agent-activity', 'task-meta', 'task-title', 'task-step',
+  ]);
+  const anchors = '#board-tests > details, #agent-report, #project-progress, #progress-previews, #board-active h2, #board-design h2, #board-milestones > details > summary, [id^="progress-row-"], footer';
+  let request;
+  let timer;
+
+  function requireElement(scope, selector) {
+    const found = scope.querySelectorAll(selector);
+    if (found.length !== 1) throw new Error();
+    return found[0];
+  }
+
+  function requireTime(value) {
+    const stamp = Date.parse(value);
+    if (!Number.isFinite(stamp) || new Date(stamp).toISOString() !== value) throw new Error();
+    return stamp;
+  }
+
+  function safeNode(node) {
+    if (node.nodeType === 3) return document.createTextNode(node.nodeValue);
+    const { localName: tag } = node;
+    if (node.namespaceURI !== 'http://www.w3.org/1999/xhtml' || !allowedTags.has(tag)) throw new Error();
+    const copy = document.createElement(tag);
+    for (const { name, value } of node.attributes) {
+      const valid =
+        (name === 'class' && allowedClasses.has(value)) ||
+        (name === 'id' && tag === 'li' && /^progress-row-(?:active|M(?:\d|1[01]))-M(?:\d|1[01])-T\d{2}$/.test(value)) ||
+        (name === 'id' && tag === 'details' && /^agent-work-[a-z_]+-M(?:\d|1[01])-T\d{2}$/.test(value)) ||
+        (name === 'id' && tag === 'details' && /^test-phase-\d$/.test(value)) ||
+        (tag === 'progress' && node.parentElement?.id === 'board-tests' &&
+          ((name === 'max' && ['120', '132'].includes(value)) ||
+           (name === 'value' && /^\d{1,3}$/.test(value) && Number(value) <= 132 && Number(value) <= node.max))) ||
+        (tag === 'progress' && ((name === 'max' && value === '4') ||
+          (name === 'value' && /^[0-4]$/.test(value)) || (name === 'aria-hidden' && value === 'true'))) ||
+        (name === 'dir' && (value === 'ltr' || value === 'auto')) ||
+        (name === 'data-status' && tag === 'li' && /^(?:active|qa|waiting|idle|unknown)$/.test(value)) ||
+        (name === 'aria-label' && tag === 'ul' && value === 'דיווח לכל חבר צוות') ||
+        (name === 'data-agent-time' && tag === 'time' && value === '') ||
+        (name === 'datetime' && tag === 'time' && Number.isFinite(requireTime(value)));
+      if (!valid) throw new Error();
+      copy.setAttribute(name, value);
+    }
+    copyChildren(copy, Array.from(node.childNodes, safeNode));
+    // Only the local reader controls disclosure. Keep each occurrence independent.
+    if ((tag === 'li' || tag === 'details') && copy.id) {
+      const current = document.getElementById(copy.id);
+      const disclosure = tag === 'details' ? copy : copy.querySelector(':scope > details');
+      const previous = tag === 'details' ? current : current?.querySelector(':scope > details');
+      if (disclosure && previous?.open) disclosure.open = true;
+    }
+    return copy;
+  }
+
+  function copyChildren(target, contents) {
+    const current = Array.from(target.childNodes);
+    if (current.length === contents.length && current.every((node, index) => node.isEqualNode(contents[index]))) return false;
+    target.replaceChildren(...contents);
+    return true;
+  }
+
+  function planUpdate(html) {
+    // A template never fetches subresources. Recreate only the permitted display nodes.
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const fresh = requireElement(template.content, 'main[data-progress-snapshot="1"]');
+    const timestamp = requireTime(fresh.dataset.generatedAt);
+    const replacements = [];
+    function queue(selector) {
+      const target = requireElement(board, selector);
+      replacements.push([target, Array.from(requireElement(fresh, selector).childNodes, safeNode)]);
+    }
+
+    for (const selector of ['#board-tests', '#agent-report', 'p#project-progress', '#board-active', '#board-design']) queue(selector);
+    if (board.querySelector('#release-status')) queue('#release-status');
+    for (const group of board.querySelectorAll('#board-milestones > details')) {
+      if (!/^milestone-M(?:\d|1[01])$/.test(group.id)) throw new Error();
+      const detail = `#board-milestones > details#${group.id}`;
+      queue(detail + ' > summary');
+      queue(detail + ' > ul');
+    }
+    const progress = requireElement(board, 'progress#project-progress-bar');
+    const freshProgress = requireElement(fresh, 'progress#project-progress-bar');
+    const value = freshProgress.getAttribute('value');
+    const max = freshProgress.getAttribute('max');
+    if (!/^\d+$/.test(value ?? '') || !/^[1-9]\d*$/.test(max ?? '') ||
+        !Number.isSafeInteger(Number(max)) || Number(value) > Number(max)) throw new Error();
+    return { replacements, progress, value, max, timestamp };
+  }
+
+  function withScrollPreserved(apply) {
+    const candidates = window.scrollY > 0 ? Array.from(board.querySelectorAll(anchors))
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => ({ element, top: element.getBoundingClientRect().top, bottom: element.getBoundingClientRect().bottom }))
+      .filter(({ top, bottom }) => bottom > 0 && top < window.innerHeight)
+      .map(({ element, top }) => ({ element, id: element.id, top })) : [];
+    apply();
+    for (const { element, id, top } of candidates) {
+      const current = element.isConnected ? element : id && document.getElementById(id);
+      if (!current || !current.getClientRects().length) continue;
+      window.scrollBy({ top: current.getBoundingClientRect().top - top, behavior: 'instant' });
+      break;
+    }
+  }
+
+  function updateAge() {
+    const now = Date.now();
+    const stamp = Date.parse(report.querySelector('time[data-agent-time]')?.dateTime);
+    report.toggleAttribute('data-stale', Number.isFinite(stamp) && now - stamp >= staleAge);
+    board.toggleAttribute('data-board-stale', now - requireTime(board.dataset.generatedAt) >= staleAge);
+  }
+
+  function recordCheck(status, disconnected) {
+    updateAge();
+    const now = new Date();
+    const time = checked.querySelector('time');
+    time.dateTime = now.toISOString();
+    time.textContent = clock.format(now);
+    checked.hidden = false;
+    board.toggleAttribute('data-disconnected', disconnected);
+    if (message.textContent !== status) message.textContent = status;
+  }
+
+  async function update(manual = false) {
+    if (request || document.hidden) return;
+    const current = new AbortController();
+    request = current;
+    const timeout = setTimeout(() => current.abort(), 5000);
+    refresh.setAttribute('aria-busy', 'true');
+    try {
+      const source = hosted ? hostedSource + hostedRefreshSlot(Date.now(), interval) : path;
+      const response = await fetch(source, {
+        cache: 'no-store', credentials: 'omit', redirect: 'error', mode: hosted ? 'cors' : 'same-origin', referrerPolicy: 'no-referrer',
+        signal: current.signal,
+      });
+      const type = response.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
+      if (!response.ok || (type !== 'text/html' && !(hosted && type === 'text/plain'))) throw new Error();
+      if (Number(response.headers.get('content-length')) > 256_000) throw new Error();
+      const html = await response.text();
+      if (request !== current || document.hidden) return;
+      if (html.length > 256_000) throw new Error();
+      const { replacements, progress, value, max, timestamp } = planUpdate(html);
+      if (timestamp < requireTime(board.dataset.generatedAt)) {
+        withScrollPreserved(() => recordCheck('התקבל עדכון ישן יותר. מוצגת התצוגה העדכנית שכבר נטענה.', false));
+        return;
+      }
+      withScrollPreserved(() => {
+        let changed = false;
+        const focused = document.activeElement;
+        const task = focused?.matches('li > details > summary, #board-tests > details > summary') ? focused.parentElement : null;
+        const identity = task && (task.id || task.parentElement.id);
+        for (const [target, contents] of replacements) {
+          if (copyChildren(target, contents)) changed = true;
+        }
+        if (identity && !focused.isConnected) {
+          const row = document.getElementById(identity);
+          row?.querySelector('summary')?.focus({ preventScroll: true });
+        }
+        progress.setAttribute('max', max);
+        progress.setAttribute('value', value);
+        const time = generated.querySelector('time');
+        const iso = new Date(timestamp).toISOString();
+        board.dataset.generatedAt = iso;
+        time.dateTime = iso;
+        time.textContent = dateAndTime.format(timestamp);
+        recordCheck(changed ? 'לוח ההתקדמות עודכן.' : manual ? 'לא נמצאו שינויים בלוח.' : '', false);
+      });
+    } catch {
+      if (request === current && !document.hidden) {
+        withScrollPreserved(() => recordCheck('העדכון אינו זמין כרגע. מוצג הלוח האחרון שהתקבל.', true));
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (request === current) {
+        request = undefined;
+        refresh.removeAttribute('aria-busy');
+      }
+    }
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    if (document.hidden) {
+      const pending = request;
+      request = undefined;
+      pending?.abort();
+      refresh.removeAttribute('aria-busy');
+      return;
+    }
+    update();
+    timer = setInterval(update, interval);
+  }
+
+  refresh.hidden = false;
+  refresh.addEventListener('click', () => update(true));
+  document.addEventListener('visibilitychange', schedule);
+  updateAge();
+  schedule();
+})(20000, 300000, "https://raw.githubusercontent.com/ofirbh91/kitty-studio-progress/progress-data/", "/kitty-studio-progress/");
+})();</script></body></html>
