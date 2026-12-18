@@ -79,23 +79,23 @@ details.agent-task{border-top:1px solid #50363d;margin:7px -5px 0}
 .agent-task .task-step{gap:6px;font-size:12px}
 .agent-task p{padding:0 6px 8px;color:#fae9e8;font-size:14px}
 @media(max-width:460px){li:not(.agent-card)>details>summary{padding:12px;column-gap:7px}li>details>p{padding:0 12px 14px}}
-</style></head><body><main data-progress-snapshot="1" data-generated-at="2026-12-18T19:15:08.222Z"><nav><em dir="ltr">Kitty Studio</em></nav>
+</style></head><body><main data-progress-snapshot="1" data-generated-at="2026-12-18T19:20:34.029Z"><nav><em dir="ltr">Kitty Studio</em></nav>
 <h1>תכנית העבודה הנוכחית</h1>
 <section id="board-tests" aria-label="מעקב בדיקות"></section>
 <section class="agent-panel" aria-labelledby="agent-title">
     <div class="agent-heading"><div><h2 id="agent-title">צוות העבודה</h2><p>מצב לפי הדיווח האחרון</p></div>
       <button type="button" id="agent-refresh" aria-controls="agent-report project-progress-bar board-active board-milestones" hidden>רענון הלוח</button></div>
-    <div id="agent-report" data-stale>
+    <div id="agent-report">
     <p class="agent-summary">
-      <strong>2 מתוך 6 בעבודה או בבדיקות</strong>
-      <span class="agent-timestamp">דיווח מ־<time data-agent-time datetime="2026-12-18T19:02:28.564Z">18.12.2026, 21:02:28</time> (שעון ישראל)</span>
+      <strong>0 מתוך 6 בעבודה או בבדיקות</strong>
+      <span class="agent-timestamp">דיווח מ־<time data-agent-time datetime="2026-12-18T19:20:30.255Z">18.12.2026, 21:20:30</time> (שעון ישראל)</span>
       <span class="agent-stale">הדיווח התיישן. המצב הנוכחי אינו ידוע.</span>
       
       <span>הספירה כוללת את מנהל הצוות כשדווח שהוא בעבודה או בבדיקות.</span>
     </p>
-      <ul class="agent-cards" aria-label="דיווח לכל חבר צוות"><li class="agent-card" data-status="active">
+      <ul class="agent-cards" aria-label="דיווח לכל חבר צוות"><li class="agent-card" data-status="waiting">
     <div class="agent-card-top"><h3>מנהל הצוות</h3></div>
-    <p class="agent-status">בעבודה</p>
+    <p class="agent-status">בהמתנה</p>
     <p class="agent-task"><bdi>לוח ההתקדמות</bdi></p>
     
   </li><li class="agent-card" data-status="idle">
@@ -118,10 +118,10 @@ details.agent-task{border-top:1px solid #50363d;margin:7px -5px 0}
     <p class="agent-status">בהמתנה</p>
     <details class="agent-task" id="agent-work-platform-M12-T08"><summary><span class="task-meta"><bdi class="mono">M12-T08</bdi></span><strong class="BLOCKED">ממתין לפתרון</strong><span class="task-title">בדיקה משולבת של ניהול האתר והתורים</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>שני היישומים נבנו מקומית ובדיקות מקדימות עברו. הבדיקה המשולבת של מסד הנתונים, האחסון והתורים עדיין פתוחה.</p></details>
     
-  </li><li class="agent-card" data-status="qa">
+  </li><li class="agent-card" data-status="waiting">
     <div class="agent-card-top"><h3>בדיקות עצמאיות</h3></div>
-    <p class="agent-status">בבדיקות</p>
-    <details class="agent-task" id="agent-work-quality-M12-T02"><summary><span class="task-meta"><bdi class="mono">M12-T02</bdi></span><strong class="BLOCKED">ממתין לפתרון</strong><span class="task-title">שמירת טיוטות ופרסום מהשרת</span><span class="task-step"><progress max="4" value="2" aria-hidden="true"></progress>שלב 2 מתוך 4</span></summary><p>עברו 12 בדיקות עצמאיות של ניתוב HTTPS והרשאות. בדיקת שמירת טיוטות ופרסום מול מסד הדמה עדיין פתוחה.</p></details>
+    <p class="agent-status">בהמתנה</p>
+    <details class="agent-task" id="agent-work-quality-M12-T08"><summary><span class="task-meta"><bdi class="mono">M12-T08</bdi></span><strong class="BLOCKED">ממתין לפתרון</strong><span class="task-title">בדיקה משולבת של ניהול האתר והתורים</span><span class="task-step"><progress max="4" value="0" aria-hidden="true"></progress>טרם התחיל · 0 מתוך 4</span></summary><p>שני היישומים נבנו מקומית ובדיקות מקדימות עברו. הבדיקה המשולבת של מסד הנתונים, האחסון והתורים עדיין פתוחה.</p></details>
     
   </li></ul>
     </div>
@@ -141,7 +141,7 @@ details.agent-task{border-top:1px solid #50363d;margin:7px -5px 0}
       <p>משך בדיקות · טרם נמדד</p>
       <p>עדכון תקין אחרון · טרם התקבל</p></div></section>
 <p id="project-progress">הושלמו 27 מתוך 33 משימות · גרסה 577 של הלוח</p><progress id="project-progress-bar" aria-label="משימות שהושלמו" value="27" max="33"></progress>
-<p id="progress-generated">התצוגה נוצרה ב־<time datetime="2026-12-18T19:15:08.222Z">18.12.2026, 21:15:08</time> (שעון ישראל)<span class="board-stale">התצוגה נוצרה לפני יותר מחמש דקות.</span></p>
+<p id="progress-generated">התצוגה נוצרה ב־<time datetime="2026-12-18T19:20:34.029Z">18.12.2026, 21:20:34</time> (שעון ישראל)<span class="board-stale">התצוגה נוצרה לפני יותר מחמש דקות.</span></p>
 <p>לחיצה על משימה פותחת את התיאור שלה. המד מציג את השלב הנוכחי מתוך ארבעה — פיתוח, בדיקה עצמאית, סקירה סופית והשלמה. משימה שחוזרת לתיקון עוברת שוב לפיתוח.</p>
 <p>הלוח מציג את מצב סביבת הבדיקות ואת הפיתוח המקומי של ניהול האתר ובקשות התור.</p>
 
