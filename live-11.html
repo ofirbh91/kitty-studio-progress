@@ -1,142 +1,6 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-LL06txX8XA+/B/tLFL6YSf65coT95ZqPQyjQa3meF2k=';connect-src https://raw.githubusercontent.com/ofirbh91/kitty-studio-progress/progress-data/;base-uri 'none';form-action 'none'"><title>Kitty Studio · התקדמות הפיתוח</title><style>
-*{box-sizing:border-box}body{margin:0;background:#100d0e;color:#faf2ec;font:17px/1.5 Arial,sans-serif}main{max-width:770px;margin:auto;padding:30px 18px}nav,li{display:flex;justify-content:space-between;align-items:center;gap:14px}nav{padding-bottom:18px;border-bottom:1px solid #53383d}em{font:italic bold 25px Georgia}a,.mono{color:#ffacb9;text-underline-offset:4px}a{display:inline-block;padding:9px 0}h1{font-size:clamp(28px,5vw,38px);margin:30px 0 0}h2{font-size:22px;margin:30px 0 10px}p,li,b,footer{color:#d4c4c7;font-size:15px}progress{height:10px;width:100%;accent-color:#d54c66;border:0;display:block;margin:14px 0}progress::-webkit-progress-bar{background:#4a3338;border-radius:6px}progress::-webkit-progress-value{background:#e5647d;border-radius:6px}details{border-top:1px solid #48373a}summary{cursor:pointer;font-weight:700;padding:16px 0}summary b{float:left;font-weight:400}ul{padding:0;margin:0;background:#21191b;border-radius:9px;overflow:hidden}li{padding:14px 17px}li+li{border-top:1px solid #433237}span{display:block;color:#fff3f0;font-size:17px}.mono{font:14px monospace}strong{min-width:70px;text-align:left;max-width:120px}.DONE{color:#9cd7b0}.IN_DEV,.IN_QA,.QA_PASS{color:#ffadbf}.CHANGES_REQUESTED,.BLOCKED{color:#f9cf84}footer{margin:18px 0;padding-top:12px;border-top:1px solid #48373a}details[open]{padding-bottom:14px}@media(max-width:460px){li{padding:10px;font-size:13px}span{font-size:16px}summary{font-size:15px}summary b{font-size:13px}em{font-size:21px}}
-
-.agent-panel{margin:20px 0 26px;padding:clamp(14px,3vw,21px);border:1px solid #62444b;border-radius:12px;background:linear-gradient(148deg,#261a1e,#171214 70%);min-width:0}
-.agent-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #50363d}
-.agent-heading h2{margin:0;color:#fff3ef;font-size:clamp(21px,4vw,25px);line-height:1.2}
-.agent-heading p{margin:3px 0 0;color:#e1c4c8;font-size:13px}
-.agent-heading button{min-height:44px;padding:8px 13px;border:1px solid #a96d7b;border-radius:6px;background:#472830;color:#fff1ef;font:inherit;font-size:14px;cursor:pointer;flex-shrink:0}
-.agent-heading button:hover{background:#633540}.agent-heading button:focus-visible{outline:2px solid #ffe9e4;outline-offset:3px}
-.agent-heading [hidden],.agent-footer [hidden],.agent-footer p:empty{display:none}
-.agent-summary{margin:12px 0;color:#e0cbcf;font-size:13px;overflow-wrap:anywhere}
-.agent-summary strong{color:#fff2ef;font-size:15px;min-width:0;text-align:start;max-width:none}
-.agent-summary span{font-size:13px;color:#e0cbcf}.agent-summary .agent-stale{display:none;color:#ffd391;font-weight:700}
-#agent-report[data-stale] .agent-stale{display:block}#agent-report[data-stale] .agent-status{color:#e0cbcf}
-.agent-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:none;gap:8px;border-radius:0;overflow:visible}
-.agent-cards>li{display:block;padding:10px;border:1px solid #513a40;border-radius:7px;background:#21191c;min-width:0;overflow-wrap:anywhere}
-.agent-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:8px;row-gap:1px}
-.agent-card h3{margin:0;color:#fff2ef;font-size:14px;font-weight:700}.agent-id{font:11px/1.4 monospace;color:#e3bdc4;direction:ltr}
-.agent-card p{margin:3px 0;font-size:13px}.agent-card .agent-status{font-size:12px;font-weight:700;margin:5px 0;color:#d8c6ca}
-.agent-card[data-status="active"] .agent-status{color:#a9e6bd}.agent-card[data-status="qa"] .agent-status{color:#ffd0df}.agent-card[data-status="waiting"] .agent-status{color:#ffd391}
-.agent-status::before{content:"";display:inline-block;margin-inline-end:6px;width:6px;height:6px;border-radius:50%;vertical-align:middle;background:currentColor}
-.agent-task{color:#ffddd9}.agent-activity{color:#e4d0d3}.agent-footer p{margin:8px 0 0;font-size:12px;color:#e0cbcf}
-@media(max-width:640px){.agent-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:350px){.agent-cards{grid-template-columns:minmax(0,1fr)}.agent-heading{flex-wrap:wrap}.agent-heading button{min-width:110px}}
-
-
-#board-tests:not(:empty){margin:18px 0 24px;padding:clamp(14px,3vw,22px);border:1px solid #62444b;border-radius:12px;background:#21171b}
-#board-tests h2{margin:0;display:flex;gap:8px;align-items:center;justify-content:space-between}
-#board-tests h2 b{color:#ffc1cf;font-size:14px}
-#board-tests p{margin:10px 0;font-size:14px;line-height:1.65}
-#board-tests .test-current{color:#ffe8ec;background:#3a222b;padding:10px 12px;border-radius:7px;font-size:16px}
-#board-tests progress{margin:0;height:8px}
-#board-tests summary,#board-tests li{display:flex;gap:5px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 2px}
-#board-tests summary{cursor:pointer;min-height:44px}
-#board-tests summary span{font-weight:bold}
-#board-tests summary span:before{content:"＋";color:#ffb6c7;margin-inline-end:6px}
-#board-tests details[open] summary span:before{content:"−"}
-#board-tests li{border:0;border-top:1px solid #493239;background:none}
-#board-tests b{font-size:13px;white-space:nowrap}
-#board-tests span{font-size:15px;overflow-wrap:anywhere}
-#board-tests .READY{color:#cebbc1}
-
-html{overflow-anchor:none}.desktop-previews{margin-block:24px}
-#progress-generated{margin:6px 0 10px;font-size:13px}#progress-generated .board-stale{display:none;color:#ffd391;font-weight:700}
-[data-board-stale] #progress-generated .board-stale{display:block}[data-disconnected] #agent-message{color:#ffd391}
-summary:focus-visible{outline:2px solid #ffe9e4;outline-offset:2px}
-@media(max-width:460px){main{padding:20px 13px}summary{min-height:44px}}
-li[id^="progress-row-"]{padding:0;display:block}
-li>details,li>details[open]{border:0;padding:0;overflow-wrap:anywhere}
-li>details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:4px 12px;
- list-style:none;padding:14px 16px;font-weight:400;border-radius:6px;outline-offset:-3px}
-li>details>summary::-webkit-details-marker{display:none}
-li>details>summary::after{content:"";grid-area:1/3;justify-self:center;width:7px;height:7px;
- border:solid #ffb4c3;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-li>details[open]>summary::after{transform:rotate(225deg)}
-li>details[open],li>details>summary:hover{background:#302126}
-li>details>summary:focus-visible{outline-offset:-3px}
-.task-meta,.task-step{font-size:13px;color:#dec8cd}
-.task-title,.task-step{grid-column:1/-1}
-.task-title{font-weight:bold}
-li>details strong{font-size:14px;min-width:0;text-align:end}
-.task-step{display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap}
-.task-step progress{display:block;margin:0;height:6px;max-width:160px;flex:1 0 65px;border-radius:0;
- mask:repeating-linear-gradient(to left,#000 0 calc(25% - 3px),transparent calc(25% - 3px) 25%)}
-.task-step progress::-webkit-progress-bar{border-radius:0;background:#63474e}
-.task-step progress::-webkit-progress-value{border-radius:0;background:#ff9db1}
-.DONE~.task-step progress::-webkit-progress-value{background:#9cd7b0}
-.task-step progress::-moz-progress-bar{background:#ff9db1}
-.DONE~.task-step progress::-moz-progress-bar{background:#9cd7b0}
-li>details>p{margin:0;padding:0 16px 16px;font-size:16px;line-height:1.65;color:#f6e7e4}
-details.agent-task{border-top:1px solid #50363d;margin:7px -5px 0}
-.agent-task>summary{padding:8px 5px;gap:4px;grid-template-columns:minmax(0,1fr) 16px}
-.agent-task>summary::after{grid-column:2}
-.agent-task .task-title,.agent-task .task-meta,.agent-task strong,.agent-task .mono{font-size:13px}
-.agent-task strong{grid-column:1/-1;text-align:start}
-.agent-task .task-step{gap:6px;font-size:12px}
-.agent-task p{padding:0 6px 8px;color:#fae9e8;font-size:14px}
-@media(max-width:460px){li:not(.agent-card)>details>summary{padding:12px;column-gap:7px}li>details>p{padding:0 12px 14px}}
-</style></head><body><main data-progress-snapshot="1" data-generated-at="2026-12-19T01:19:07.103Z"><nav><em dir="ltr">Kitty Studio</em></nav>
-<h1>תכנית העבודה הנוכחית</h1>
-<section id="board-tests" aria-label="מעקב בדיקות"></section>
-<section class="agent-panel" aria-labelledby="agent-title">
-    <div class="agent-heading"><div><h2 id="agent-title">צוות העבודה</h2><p>מצב לפי הדיווח האחרון</p></div>
-      <button type="button" id="agent-refresh" aria-controls="agent-report project-progress-bar board-active board-milestones" hidden>רענון הלוח</button></div>
-    <div id="agent-report">
-    <p class="agent-summary">
-      <strong>0 מתוך 6 בעבודה או בבדיקות</strong>
-      <span class="agent-timestamp">דיווח מ־<time data-agent-time datetime="2026-12-19T01:19:06.552Z">19.12.2026, 3:19:06</time> (שעון ישראל)</span>
-      <span class="agent-stale">הדיווח התיישן. המצב הנוכחי אינו ידוע.</span>
-      
-      <span>הספירה כוללת את מנהל הצוות כשדווח שהוא בעבודה או בבדיקות.</span>
-    </p>
-      <ul class="agent-cards" aria-label="דיווח לכל חבר צוות"><li class="agent-card" data-status="idle">
-    <div class="agent-card-top"><h3>מנהל הצוות</h3></div>
-    <p class="agent-status">פנוי</p>
-    
-    
-  </li><li class="agent-card" data-status="idle">
-    <div class="agent-card-top"><h3>פיתוח האתר</h3></div>
-    <p class="agent-status">פנוי</p>
-    
-    
-  </li><li class="agent-card" data-status="idle">
-    <div class="agent-card-top"><h3>פיתוח הסטודיו</h3></div>
-    <p class="agent-status">פנוי</p>
-    
-    
-  </li><li class="agent-card" data-status="idle">
-    <div class="agent-card-top"><h3>שרת ונתונים</h3></div>
-    <p class="agent-status">פנוי</p>
-    
-    
-  </li><li class="agent-card" data-status="idle">
-    <div class="agent-card-top"><h3>תשתית וכלים</h3></div>
-    <p class="agent-status">פנוי</p>
-    
-    
-  </li><li class="agent-card" data-status="idle">
-    <div class="agent-card-top"><h3>בדיקות עצמאיות</h3></div>
-    <p class="agent-status">פנוי</p>
-    
-    
-  </li></ul>
-    </div>
-    <div class="agent-footer">
-      <p id="agent-checked" hidden>בדיקה אחרונה ב־<time></time> (שעון ישראל)</p>
-      <p id="agent-message" role="status" aria-live="polite" aria-atomic="true"></p>
-      <noscript><p>אפשר לרענן את הדף כדי לקבל את העדכונים האחרונים.</p></noscript>
-    </div>
-  </section>
-<p id="project-progress">הושלמו 15 מתוך 15 משימות · גרסה 79 של הלוח</p><progress id="project-progress-bar" aria-label="משימות שהושלמו" value="15" max="15"></progress>
-<p id="progress-generated">התצוגה נוצרה ב־<time datetime="2026-12-19T01:19:07.103Z">19.12.2026, 3:19:07</time> (שעון ישראל)<span class="board-stale">התצוגה נוצרה לפני יותר מחמש דקות.</span></p>
-<p>לחיצה על משימה פותחת את התיאור שלה. המד מציג את השלב הנוכחי מתוך ארבעה — פיתוח, בדיקה עצמאית, סקירה סופית והשלמה. משימה שחוזרת לתיקון עוברת שוב לפיתוח.</p>
-<p>M13 כולל עיצוב מחדש של פתיחת עמוד הבית, בקשת ציור בעיצוב אישי, בחירת שעות פתיחה ובדיקות ביצועים באתר ובסטודיו. מסנן אזור הגוף בתיק העבודות נשאר כפי שהוא.</p>
-
-<div id="board-active"></div>
-<div id="board-design"></div>
-<div id="board-milestones"><details id="milestone-M13"><summary><bdi class="mono">M13</bdi> עמוד הבית, בקשת ציור, שעות פתיחה וביצועים <b class="DONE">15 מתוך 15</b></summary><ul><li id="progress-row-M13-M13-T01"><details><summary><span class="task-meta"><bdi class="mono">M13-T01</bdi> · תשתיות</span><strong class="DONE">הושלם</strong><span class="task-title">גרסת בסיס ומדידות פתיחה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>אימות הגרסה שפעילה בסביבת הבדיקות, הכנת עותק פיתוח מקומי ומדידת מצב הפתיחה באתר ובסטודיו.</p></details></li><li id="progress-row-M13-M13-T02"><details><summary><span class="task-meta"><bdi class="mono">M13-T02</bdi> · תשתיות</span><strong class="DONE">הושלם</strong><span class="task-title">כללי הצגת השירות ומדדי השוואה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>הגדרת התנאים להצגת בקשת ציור והכנת נתוני דוגמה ומדדים להשוואה לפני ואחרי השינויים.</p></details></li><li id="progress-row-M13-M13-T03"><details><summary><span class="task-meta"><bdi class="mono">M13-T03</bdi> · שרת</span><strong class="DONE">הושלם</strong><span class="task-title">זמינות בקשת ציור לפי סביבת עבודה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>אימות בשרת שבקשה לשיחת היכרות על ציור זמינה בסביבות המתאימות בלבד.</p></details></li><li id="progress-row-M13-M13-T04"><details><summary><span class="task-meta"><bdi class="mono">M13-T04</bdi> · אפליקציית הסטודיו</span><strong class="DONE">הושלם</strong><span class="task-title">בחירת שעות פתיחה בסטודיו</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>בחירת שעות פתיחה במגע, עם קיצורי משך והזנה מדויקת. השעות מתפרסמות אחרי אישור של קיטי.</p></details></li><li id="progress-row-M13-M13-T05"><details><summary><span class="task-meta"><bdi class="mono">M13-T05</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">ציור בעיצוב אישי בשני מסלולי הבקשה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>הוספת ציור בעיצוב אישי לטופס הבקשה וללוח הזמינות, כולל אישור קבלה ותיאום השיחה בסטודיו.</p></details></li><li id="progress-row-M13-M13-T06"><details><summary><span class="task-meta"><bdi class="mono">M13-T06</bdi> · שרת</span><strong class="DONE">הושלם</strong><span class="task-title">מדידת זמני תגובה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>מדידת זמני קבלת הדף, הכניסה לסטודיו וקריאות הנתונים כדי לזהות היכן נוצרת ההמתנה.</p></details></li><li id="progress-row-M13-M13-T07"><details><summary><span class="task-meta"><bdi class="mono">M13-T07</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">הפרדת לוח הזמינות מדפי הגלישה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>הפרדת קוד הזמינות מדפי הגלישה. בדיקה שמסנן אזור הגוף, שאר הסינונים ותוצאות תיק העבודות נשארים כפי שהם.</p></details></li><li id="progress-row-M13-M13-T08"><details><summary><span class="task-meta"><bdi class="mono">M13-T08</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">עיצוב פתיחת עמוד הבית</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>ציור מימין וקעקוע משמאל בפתיחת עמוד הבית. הכותרת ממורכזת במחשב ומופיעה מתחת לתמונות בטלפון.</p></details></li><li id="progress-row-M13-M13-T09"><details><summary><span class="task-meta"><bdi class="mono">M13-T09</bdi> · שרת</span><strong class="DONE">הושלם</strong><span class="task-title">ייעול בדיקת שעות והעדפות תור</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>בדיקה מרוכזת של שעות, הפסקות והעדפות תור תוך שמירה על מניעת חפיפות ביומן.</p></details></li><li id="progress-row-M13-M13-T10"><details><summary><span class="task-meta"><bdi class="mono">M13-T10</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">טעינת החודש הפתוח תחילה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>הצגת החודש הפתוח בלוח הזמינות מיד כשהוא מוכן, במקביל לבדיקה מחדש של זמנים שנבחרו בחודשים אחרים.</p></details></li><li id="progress-row-M13-M13-T11"><details><summary><span class="task-meta"><bdi class="mono">M13-T11</bdi> · אפליקציית הסטודיו</span><strong class="DONE">הושלם</strong><span class="task-title">טעינת כלי הסטודיו לפי הצורך</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>טעינת כלי העריכה, שעות הפתיחה ופעולות התורים בסטודיו כשפותחים אותם, כדי לקצר את הכניסה לתיבת הפניות.</p></details></li><li id="progress-row-M13-M13-T14"><details><summary><span class="task-meta"><bdi class="mono">M13-T14</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">ריכוך שוליים ומרווח סביב הכותרת</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>ריכוך קווי המתאר של התמונות אל תוך רקע האתר והשארת מרווח בין תמונת הקעקוע לכל אות בכותרת.</p></details></li><li id="progress-row-M13-M13-T12"><details><summary><span class="task-meta"><bdi class="mono">M13-T12</bdi> · תשתיות</span><strong class="DONE">הושלם</strong><span class="task-title">השוואת ביצועים</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>השוואת זמני טעינה, נפח הורדה וקריאות נתונים באותם תנאים ובאותם תרחישים.</p></details></li><li id="progress-row-M13-M13-T15"><details><summary><span class="task-meta"><bdi class="mono">M13-T15</bdi> · אתר הלקוחות</span><strong class="DONE">הושלם</strong><span class="task-title">בדיקת הצגת תמונות מאושרות בגלריה</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>עדכון בדיקה שמוודאת שהגלריה מציגה רק תמונות מאושרות, עם תווית מתאימה לכל תמונה להמחשה.</p></details></li><li id="progress-row-M13-M13-T13"><details><summary><span class="task-meta"><bdi class="mono">M13-T13</bdi> · תשתיות</span><strong class="DONE">הושלם</strong><span class="task-title">אימות מקומי משולב</span><span class="task-step"><progress max="4" value="4" aria-hidden="true"></progress>שלב 4 מתוך 4</span></summary><p>בדיקה עצמאית משולבת של שני היישומים, מבקשת ציור ועד אישור, והשוואת תוצאות למדידות הפתיחה.</p></details></li></ul></details></div>
-<footer>הלוח בודק עדכונים אוטומטית כל 2 דקות בזמן צפייה. הבדיקות מתקיימות בסביבת הדגמה מקומית.</footer></main><script>(() => {
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Z1N+Tu6Yr2aPYMbwp4ucb7bCx+md+i8YDYw7XbdeXII='; connect-src https://raw.githubusercontent.com/ofirbh91/kitty-studio-progress/progress-data/; base-uri 'none'; form-action 'none'"><title>Kitty Studio – לוח התקדמות</title><style>
+:root{color-scheme:dark;background:#160f12;color:#fff5f7;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:70rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header p:first-child,bdi,.activity{color:#ff96ad}h1,h2,h3,p{margin:.35em 0}h1{font-size:clamp(2rem,6vw,3.5rem)}h2{font-size:1.35rem}h3{font-size:1rem}header,section{margin-block-end:1.3rem;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #62444b;background:#22171c;border-radius:1rem}footer,.meta,.inset,.unknown{color:#e5cbd3}.summary{display:flex;align-items:center;gap:1rem}.ring{display:grid;place-items:center;border:4px solid transparent;background:linear-gradient(#22171c,#22171c) padding-box,conic-gradient(#ff7896 var(--completed),#62444b 0) border-box;border-radius:50%;width:4.25rem;aspect-ratio:1;flex:none;font-size:1.5rem}.chart,.agents{list-style:none;padding:0;display:grid;gap:.6rem}.chart{grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;font-size:.83rem}.agents{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}.card,details{min-width:0;background:#2e1e26;border:1px solid #62444b;border-radius:.6rem;padding:.65rem;overflow-wrap:anywhere}details{margin:.5rem 0}summary{cursor:pointer;min-height:44px;font-weight:600}.meta{display:block;font-size:.88rem;font-weight:400;margin-inline-start:1rem}.inset{padding:.5rem 1rem}.activity::before{content:'●';font-size:.62rem;margin-inline-end:.4rem}.chart meter,progress{width:100%;accent-color:#ff7896}button,select{font:inherit;color:inherit;background:#3c2731;border:1px solid #9b6276;border-radius:.5rem;padding:.45rem;min-height:44px}input{accent-color:#ff7896}#filters{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:.75rem}#filters label:has(input){min-height:44px;display:flex;align-items:center;gap:.35rem}:focus-visible{outline:2px solid #ff96ad;outline-offset:3px}#stale,.unknown{display:none}main[data-stale] #stale,[data-old] .unknown{display:block;color:#ffd3a8}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main data-progress-snapshot="1" data-package="changeset-001" data-revision="1" data-update="2026-12-19T16:03:19.512Z" data-heartbeat="2026-12-19T16:04:50.283Z"><header><p><bdi>Kitty Studio · ChangeSet 001</bdi></p><h1>לוח התקדמות</h1><p>עדכון מקור אחרון (שעון ישראל) <time id="source-time" datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p>בדיקת דפדפן אחרונה <time id="checked">טרם נבדק</time></p><p id="stale" role="status">המפרסם לא דיווח בחמש הדקות האחרונות. מוצג המידע האחרון.</p><button id="refresh" type="button" hidden>רענון הלוח</button><p id="message" role="status"></p></header><section id="overview" aria-label="התקדמות כוללת"><div class="summary"><div class="ring" style="--completed: 0%" aria-hidden="true"><strong>0</strong></div><div><h2>0 מתוך 13 פריטים הושלמו</h2><p>אין מספיק היסטוריה לחישוב קצב שעתי.</p></div></div><p>שינויים באבני דרך במקטעים של עשר דקות, מהישן לחדש</p><ol class="chart"><li><meter min="-65" max="65" value="0" aria-label="שינוי במקטע 1"></meter> <bdi>0</bdi></li><li><meter min="-65" max="65" value="0" aria-label="שינוי במקטע 2"></meter> <bdi>0</bdi></li><li><meter min="-65" max="65" value="0" aria-label="שינוי במקטע 3"></meter> <bdi>0</bdi></li><li><meter min="-65" max="65" value="0" aria-label="שינוי במקטע 4"></meter> <bdi>0</bdi></li><li><meter min="-65" max="65" value="0" aria-label="שינוי במקטע 5"></meter> <bdi>0</bdi></li><li><meter min="-65" max="65" value="0" aria-label="שינוי במקטע 6"></meter> <bdi>0</bdi></li></ol></section><section aria-labelledby="team-title"><h2 id="team-title">צוות העבודה</h2><div id="agent-report"><ul class="agents"><li class="card" data-report="2026-12-19T16:03:19.512Z"><h3><span aria-hidden="true">✦</span> ניהול צוות</h3><p class="activity">בעבודה</p><p>הפעלת לוח ההתקדמות</p><p><bdi>לא דווח · לא דווח</bdi></p><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p class="unknown">דיווח התיישן</p></li><li class="card" data-report="2026-12-19T16:03:19.512Z"><h3><span aria-hidden="true">◇</span> פיתוח האתר</h3><p class="activity">בעבודה · <bdi>KIT-003</bdi></p><p>יישום השינוי</p><p><bdi>gpt-6.2-sol · medium</bdi></p><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p class="unknown">דיווח התיישן</p></li><li class="card" data-report="2026-12-19T16:03:19.512Z"><h3><span aria-hidden="true">◈</span> פיתוח הסטודיו</h3><p class="activity">בעבודה · <bdi>KIT-001</bdi></p><p>יישום השינוי</p><p><bdi>gpt-6.2-sol · medium</bdi></p><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p class="unknown">דיווח התיישן</p></li><li class="card" data-report="2026-12-19T16:03:19.512Z"><h3><span aria-hidden="true">▤</span> שרת ונתונים</h3><p class="activity">בעבודה · <bdi>KIT-004</bdi></p><p>יישום השינוי</p><p><bdi>gpt-6.2-sol · high</bdi></p><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p class="unknown">דיווח התיישן</p></li><li class="card" data-report="2026-12-19T16:03:19.512Z"><h3><span aria-hidden="true">⚙</span> תשתית וכלים</h3><p class="activity">בעבודה · <bdi>KIT-005</bdi></p><p>יישום השינוי</p><p><bdi>gpt-6.2-sol · medium</bdi></p><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p class="unknown">דיווח התיישן</p></li><li class="card" data-report="2026-12-19T16:03:19.512Z"><h3><span aria-hidden="true">✓</span> בדיקות עצמאיות</h3><p class="activity">בבדיקה · <bdi>KIT-003</bdi></p><p>הכנת תרחישים ובדיקה עצמאית</p><p><bdi>gpt-6.2-sol · medium</bdi></p><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time></p><p class="unknown">דיווח התיישן</p></li></ul></div></section><section aria-labelledby="qa-title"><h2 id="qa-title">הוחזר מבדיקה</h2><div id="qa-returned"><p>טרם נרשמו החזרות מבדיקה.</p></div></section><section aria-labelledby="task-title"><h2 id="task-title">משימות</h2><div id="filters"><label>מצב <select id="filter-stage"><option value="">הכול</option><option value="queued">בתור</option><option value="working">בפיתוח</option><option value="testing">בבדיקה ממוקדת</option><option value="review">בסקירת הצוות</option><option value="integrated">בבדיקה משולבת</option><option value="awaiting">ממתין לאישור לסביבת הקבלה</option><option value="verified">אומת בסביבת הקבלה</option><option value="blocked">חסום</option><option value="fixing">בתיקון</option></select></label><label>צוות <select id="filter-owner"><option value="">הכול</option><option value="lead">ניהול צוות</option><option value="web">פיתוח האתר</option><option value="studio">פיתוח הסטודיו</option><option value="server">שרת ונתונים</option><option value="platform">תשתית וכלים</option><option value="qa">בדיקות עצמאיות</option></select></label><label><input id="filter-qa" type="checkbox"> הוחזרו לבדיקה</label></div><p id="filter-empty" hidden>אין משימות שמתאימות לסינון.</p><div id="board-milestones"><details id="row-KIT-001" data-stage="working" data-owner="studio" data-returned="false"><summary><bdi>KIT-001</bdi> סדר הגלריות ובחירת עבודות לעמוד הבית<span class="meta">פיתוח הסטודיו · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-002" data-stage="working" data-owner="lead" data-returned="false"><summary><bdi>KIT-002</bdi> בדיקת היכולות בסביבת הקבלה<span class="meta">ניהול צוות · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-003" data-stage="working" data-owner="web" data-returned="false"><summary><bdi>KIT-003</bdi> מידות לבקשת קעקוע<span class="meta">פיתוח האתר · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-004" data-stage="working" data-owner="server" data-returned="false"><summary><bdi>KIT-004</bdi> מהירות אישור תור<span class="meta">שרת ונתונים · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-005" data-stage="working" data-owner="platform" data-returned="false"><summary><bdi>KIT-005</bdi> הסברים לשדות בעברית<span class="meta">תשתית וכלים · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-006" data-stage="queued" data-owner="server" data-returned="false"><summary><bdi>KIT-006</bdi> הערות פנימיות לתורים<span class="meta">שרת ונתונים · בתור · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><p>טרם נרשמו מעברים.</p></div></details><details id="row-KIT-007" data-stage="queued" data-owner="server" data-returned="false"><summary><bdi>KIT-007</bdi> אימות נמען בטופס האישור<span class="meta">שרת ונתונים · בתור · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><p>טרם נרשמו מעברים.</p></div></details><details id="row-KIT-008" data-stage="working" data-owner="web" data-returned="false"><summary><bdi>KIT-008</bdi> הסברים לפעולות חסומות<span class="meta">פיתוח האתר · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-009" data-stage="queued" data-owner="studio" data-returned="false"><summary><bdi>KIT-009</bdi> שמירת אישורים קיימים בזמן עריכה<span class="meta">פיתוח הסטודיו · בתור · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><p>טרם נרשמו מעברים.</p></div></details><details id="row-KIT-010" data-stage="working" data-owner="web" data-returned="false"><summary><bdi>KIT-010</bdi> כפתור קביעת תור וסמל הסטודיו<span class="meta">פיתוח האתר · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-011" data-stage="working" data-owner="studio" data-returned="false"><summary><bdi>KIT-011</bdi> תיבת פניות משותפת<span class="meta">פיתוח הסטודיו · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-012" data-stage="working" data-owner="web" data-returned="false"><summary><bdi>KIT-012</bdi> עידון כרטיסי גלריה<span class="meta">פיתוח האתר · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details><details id="row-KIT-013" data-stage="working" data-owner="web" data-returned="false"><summary><bdi>KIT-013</bdi> ניווט בין שלבי בקשת תור<span class="meta">פיתוח האתר · בפיתוח · 0 מתוך 5</span></summary><div class="inset"><p><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · 1 דקות בשלב</p><progress value="0" max="5" aria-label="אבני דרך שהושלמו"></progress><ol><li>יישום</li><li>בדיקה ממוקדת</li><li>סקירת מנהל הצוות</li><li>בדיקה משולבת</li><li>אימות בסביבת הקבלה</li></ol><h3>מעברים</h3><ul><li><time datetime="2026-12-19T16:03:19.512Z">19.12.2026, 18:03</time> · בפיתוח · 0/5</li></ul></div></details></div></section><footer>הלוח בודק עדכונים אוטומטית כל 2 דקות בזמן צפייה. בדיקה מקומית ואימות בסביבת הקבלה מופיעים בשלבים נפרדים.</footer></main><script>(() => {
 function progressRefreshPath(url, hosted = false, hostedPath = '/kitty-tattoos/') {
   const { protocol, hostname, port, pathname, search, username, password } = url;
   if (username || password || (search && !(hosted && search === '?utm_source=chatgpt.com'))) return null;
@@ -147,220 +11,133 @@ function hostedRefreshSlot(now, interval) {
   const slot = Math.floor(now / interval) % 20;
   return 'live-' + String(slot).padStart(2, '0') + '.html';
 }
-(function refreshDashboard(interval, staleAge, hostedSource, hostedPath) {
-  const hosted = hostedSource !== null;
-  const path = progressRefreshPath(new URL(location.href), hosted, hostedPath);
-  if (path === null) return;
-  if (hosted && location.search) history.replaceState(history.state, '', path + location.hash);
+(function reader(period, expiry, source, pkg) {
+  if (progressRefreshPath(new URL(location.href), true, '/kitty-studio-progress/') === null &&
+      progressRefreshPath(new URL(location.href)) === null) return;
+  const main = document.querySelector('main');
+  const status = document.querySelector('#message');
+  const refresh = document.querySelector('#refresh');
+  const check = document.querySelector('#checked');
+  const stamp = document.querySelector('#source-time');
+  const taskList = document.querySelector('#board-milestones');
+  const clock = new Intl.DateTimeFormat('he-IL', {timeZone:'Asia/Jerusalem', dateStyle:'short', timeStyle:'medium'});
+  const sections = ['overview','agent-report','qa-returned','board-milestones'];
+  const tags = new Set(['H2','H3','P','SPAN','BDI','STRONG','UL','OL','LI','DIV','TIME','DETAILS','SUMMARY','PROGRESS','METER']);
+  const classes = new Set(['summary','ring','meta','inset','agents','card','activity','chart','unknown']);
+  let timer, ageTimer, pending;
 
-  const board = document.querySelector('main[data-progress-snapshot]');
-  const report = board.querySelector('#agent-report');
-  const refresh = board.querySelector('#agent-refresh');
-  const checked = board.querySelector('#agent-checked');
-  const generated = board.querySelector('#progress-generated');
-  const message = board.querySelector('#agent-message');
-  const clock = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', timeStyle: 'medium' });
-  const dateAndTime = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'medium' });
-  const allowedTags = new Set(['p', 'span', 'strong', 'time', 'ul', 'li', 'div', 'h2', 'h3', 'bdi', 'b', 'details', 'summary', 'progress']);
-  const allowedClasses = new Set([
-    'mono', 'DONE', 'IN_DEV', 'IN_QA', 'QA_PASS', 'READY', 'CHANGES_REQUESTED', 'BLOCKED', 'test-current',
-    'agent-summary', 'agent-timestamp', 'agent-stale', 'agent-cards', 'agent-card', 'agent-card-top',
-    'agent-id', 'agent-status', 'agent-task', 'agent-activity', 'task-meta', 'task-title', 'task-step',
-  ]);
-  const anchors = '#board-tests > details, #agent-report, #project-progress, #progress-previews, #board-active h2, #board-design h2, #board-milestones > details > summary, [id^="progress-row-"], footer';
-  let request;
-  let timer;
-
-  function requireElement(scope, selector) {
-    const found = scope.querySelectorAll(selector);
-    if (found.length !== 1) throw new Error();
-    return found[0];
-  }
-
-  function requireTime(value) {
-    const stamp = Date.parse(value);
-    if (!Number.isFinite(stamp) || new Date(stamp).toISOString() !== value) throw new Error();
-    return stamp;
-  }
-
-  function safeNode(node) {
+  function safeCopy(node) {
     if (node.nodeType === 3) return document.createTextNode(node.nodeValue);
-    const { localName: tag } = node;
-    if (node.namespaceURI !== 'http://www.w3.org/1999/xhtml' || !allowedTags.has(tag)) throw new Error();
-    const copy = document.createElement(tag);
-    for (const { name, value } of node.attributes) {
-      const valid =
-        (name === 'class' && allowedClasses.has(value)) ||
-        (name === 'id' && tag === 'li' && /^progress-row-(?:active|M(?:\d|1[0-3]))-M(?:\d|1[0-3])-T\d{2}$/.test(value)) ||
-        (name === 'id' && tag === 'details' && /^agent-work-[a-z_]+-M(?:\d|1[0-3])-T\d{2}$/.test(value)) ||
-        (name === 'id' && tag === 'details' && /^test-phase-\d$/.test(value)) ||
-        (tag === 'progress' && node.parentElement?.id === 'board-tests' &&
-          ((name === 'max' && ['120', '132'].includes(value)) ||
-           (name === 'value' && /^\d{1,3}$/.test(value) && Number(value) <= 132 && Number(value) <= node.max))) ||
-        (tag === 'progress' && ((name === 'max' && value === '4') ||
-          (name === 'value' && /^[0-4]$/.test(value)) || (name === 'aria-hidden' && value === 'true'))) ||
-        (name === 'dir' && (value === 'ltr' || value === 'auto')) ||
-        (name === 'data-status' && tag === 'li' && /^(?:active|qa|waiting|idle|unknown)$/.test(value)) ||
-        (name === 'aria-label' && tag === 'ul' && value === 'דיווח לכל חבר צוות') ||
-        (name === 'data-agent-time' && tag === 'time' && value === '') ||
-        (name === 'datetime' && tag === 'time' && Number.isFinite(requireTime(value)));
-      if (!valid) throw new Error();
+    if (node.namespaceURI !== 'http://www.w3.org/1999/xhtml' || !tags.has(node.tagName)) throw Error();
+    const copy = document.createElement(node.tagName);
+    for (const {name, value} of node.attributes) {
+      const valid = (name === 'class' && classes.has(value)) ||
+        (node.tagName === 'DETAILS' && ((name === 'id' && /^row-KIT-0(?:0[1-9]|1[0-3])$/.test(value)) ||
+          (name === 'data-stage' && /^(queued|working|testing|review|integrated|awaiting|verified|blocked|fixing)$/.test(value)) ||
+          (name === 'data-owner' && /^(lead|web|studio|server|platform|qa)$/.test(value)) ||
+          (name === 'data-returned' && /^(true|false)$/.test(value)))) ||
+        (name === 'datetime' && node.tagName === 'TIME' && Number.isFinite(Date.parse(value))) ||
+        (name === 'data-report' && node.tagName === 'LI' && Number.isFinite(Date.parse(value))) ||
+        (name === 'style' && node.tagName === 'DIV' && node.className === 'ring' && /^--completed: (?:\d|[1-9]\d|100)%$/.test(value)) ||
+        (['METER','PROGRESS'].includes(node.tagName) && ((['min','max','value'].includes(name) && /^-?\d{1,4}$/.test(value)) || (name === 'aria-label' && /^[\p{Script=Hebrew}\d ]{1,55}$/u.test(value)))) ||
+        (name === 'aria-hidden' && value === 'true');
+      if (!valid) throw Error();
       copy.setAttribute(name, value);
     }
-    copyChildren(copy, Array.from(node.childNodes, safeNode));
-    // Only the local reader controls disclosure. Keep each occurrence independent.
-    if ((tag === 'li' || tag === 'details') && copy.id) {
-      const current = document.getElementById(copy.id);
-      const disclosure = tag === 'details' ? copy : copy.querySelector(':scope > details');
-      const previous = tag === 'details' ? current : current?.querySelector(':scope > details');
-      if (disclosure && previous?.open) disclosure.open = true;
-    }
+    copy.append(...Array.from(node.childNodes, safeCopy));
     return copy;
   }
 
-  function copyChildren(target, contents) {
-    const current = Array.from(target.childNodes);
-    if (current.length === contents.length && current.every((node, index) => node.isEqualNode(contents[index]))) return false;
-    target.replaceChildren(...contents);
-    return true;
+  function filter() {
+    const stage = document.querySelector('#filter-stage').value;
+    const owner = document.querySelector('#filter-owner').value;
+    const returned = document.querySelector('#filter-qa').checked;
+    let visible = 0;
+    for (const row of taskList.querySelectorAll('details')) {
+      row.hidden = Boolean((stage && row.dataset.stage !== stage) || (owner && row.dataset.owner !== owner) || (returned && row.dataset.returned !== 'true'));
+      if (!row.hidden) visible++;
+    }
+    document.querySelector('#filter-empty').hidden = visible > 0;
   }
 
-  function planUpdate(html) {
-    // A template never fetches subresources. Recreate only the permitted display nodes.
-    const template = document.createElement('template');
-    template.innerHTML = html;
-    const fresh = requireElement(template.content, 'main[data-progress-snapshot="1"]');
-    const timestamp = requireTime(fresh.dataset.generatedAt);
-    const replacements = [];
-    function queue(selector) {
-      const target = requireElement(board, selector);
-      replacements.push([target, Array.from(requireElement(fresh, selector).childNodes, safeNode)]);
-    }
-
-    for (const selector of ['#board-tests', '#agent-report', 'p#project-progress', '#board-active', '#board-design']) queue(selector);
-    if (board.querySelector('#release-status')) queue('#release-status');
-    for (const group of board.querySelectorAll('#board-milestones > details')) {
-      if (!/^milestone-M(?:\d|1[0-3])$/.test(group.id)) throw new Error();
-      const detail = `#board-milestones > details#${group.id}`;
-      queue(detail + ' > summary');
-      queue(detail + ' > ul');
-    }
-    const progress = requireElement(board, 'progress#project-progress-bar');
-    const freshProgress = requireElement(fresh, 'progress#project-progress-bar');
-    const value = freshProgress.getAttribute('value');
-    const max = freshProgress.getAttribute('max');
-    if (!/^\d+$/.test(value ?? '') || !/^[1-9]\d*$/.test(max ?? '') ||
-        !Number.isSafeInteger(Number(max)) || Number(value) > Number(max)) throw new Error();
-    return { replacements, progress, value, max, timestamp };
-  }
-
-  function withScrollPreserved(apply) {
-    const candidates = window.scrollY > 0 ? Array.from(board.querySelectorAll(anchors))
-      .filter((element) => element.getClientRects().length > 0)
-      .map((element) => ({ element, top: element.getBoundingClientRect().top, bottom: element.getBoundingClientRect().bottom }))
-      .filter(({ top, bottom }) => bottom > 0 && top < window.innerHeight)
-      .map(({ element, top }) => ({ element, id: element.id, top })) : [];
-    apply();
-    for (const { element, id, top } of candidates) {
-      const current = element.isConnected ? element : id && document.getElementById(id);
-      if (!current || !current.getClientRects().length) continue;
-      window.scrollBy({ top: current.getBoundingClientRect().top - top, behavior: 'instant' });
-      break;
-    }
-  }
-
-  function updateAge() {
+  function showAge() {
     const now = Date.now();
-    const stamp = Date.parse(report.querySelector('time[data-agent-time]')?.dateTime);
-    report.toggleAttribute('data-stale', Number.isFinite(stamp) && now - stamp >= staleAge);
-    board.toggleAttribute('data-board-stale', now - requireTime(board.dataset.generatedAt) >= staleAge);
+    main.toggleAttribute('data-stale', now - Date.parse(main.dataset.heartbeat) >= expiry);
+    for (const card of main.querySelectorAll('[data-report]')) card.toggleAttribute('data-old', now - Date.parse(card.dataset.report) >= expiry);
   }
 
-  function recordCheck(status, disconnected) {
-    updateAge();
-    const now = new Date();
-    const time = checked.querySelector('time');
-    time.dateTime = now.toISOString();
-    time.textContent = clock.format(now);
-    checked.hidden = false;
-    board.toggleAttribute('data-disconnected', disconnected);
-    if (message.textContent !== status) message.textContent = status;
-  }
-
-  async function update(manual = false) {
-    if (request || document.hidden) return;
-    const current = new AbortController();
-    request = current;
-    const timeout = setTimeout(() => current.abort(), 5000);
-    refresh.setAttribute('aria-busy', 'true');
+  async function read(manual = false) {
+    if (pending || document.hidden) return;
+    pending = new AbortController();
+    const timeout = setTimeout(() => pending.abort(), 5_000);
     try {
-      const source = hosted ? hostedSource + hostedRefreshSlot(Date.now(), interval) : path;
-      const response = await fetch(source, {
-        cache: 'no-store', credentials: 'omit', redirect: 'error', mode: hosted ? 'cors' : 'same-origin', referrerPolicy: 'no-referrer',
-        signal: current.signal,
-      });
-      const type = response.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
-      if (!response.ok || (type !== 'text/html' && !(hosted && type === 'text/plain'))) throw new Error();
-      if (Number(response.headers.get('content-length')) > 256_000) throw new Error();
-      const html = await response.text();
-      if (request !== current || document.hidden) return;
-      if (html.length > 256_000) throw new Error();
-      const { replacements, progress, value, max, timestamp } = planUpdate(html);
-      if (timestamp < requireTime(board.dataset.generatedAt)) {
-        withScrollPreserved(() => recordCheck('התקבל עדכון ישן יותר. מוצגת התצוגה העדכנית שכבר נטענה.', false));
+      const response = await fetch(source + hostedRefreshSlot(Date.now(), period), {cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal:pending.signal});
+      const contentType = response.headers.get('content-type')?.split(';')[0];
+      if (!response.ok || !['text/plain','text/html'].includes(contentType) || Number(response.headers.get('content-length')) > 256_000) throw Error();
+      const text = await response.text();
+      if (text.length > 256_000 || document.hidden) throw Error();
+      const inert = document.createElement('template');
+      inert.innerHTML = text;
+      const list = inert.content.querySelectorAll('main[data-package]');
+      if (list.length !== 1 || list[0].dataset.package !== pkg) throw Error();
+      const next = list[0];
+      const revision = Number(next.dataset.revision);
+      const heartbeat = Date.parse(next.dataset.heartbeat);
+      const update = Date.parse(next.dataset.update);
+      if (!Number.isSafeInteger(revision) || revision < 1 || !Number.isFinite(update) || !Number.isFinite(heartbeat) ||
+          update > heartbeat || heartbeat > Date.now() + 60_000) throw Error();
+      const before = Number(main.dataset.revision);
+      const prior = Date.parse(main.dataset.heartbeat);
+      if (revision < before || heartbeat < prior || (revision === before && heartbeat === prior)) {
+        if (manual) status.textContent = 'מוצגת הגרסה העדכנית שכבר נטענה.';
         return;
       }
-      withScrollPreserved(() => {
-        let changed = false;
-        const focused = document.activeElement;
-        const task = focused?.matches('li > details > summary, #board-tests > details > summary') ? focused.parentElement : null;
-        const identity = task && (task.id || task.parentElement.id);
-        for (const [target, contents] of replacements) {
-          if (copyChildren(target, contents)) changed = true;
-        }
-        if (identity && !focused.isConnected) {
-          const row = document.getElementById(identity);
-          row?.querySelector('summary')?.focus({ preventScroll: true });
-        }
-        progress.setAttribute('max', max);
-        progress.setAttribute('value', value);
-        const time = generated.querySelector('time');
-        const iso = new Date(timestamp).toISOString();
-        board.dataset.generatedAt = iso;
-        time.dateTime = iso;
-        time.textContent = dateAndTime.format(timestamp);
-        recordCheck(changed ? 'לוח ההתקדמות עודכן.' : manual ? 'לא נמצאו שינויים בלוח.' : '', false);
+      const replacements = sections.map(id => {
+        const found = next.querySelectorAll(`#${id}`);
+        if (found.length !== 1) throw Error();
+        return Array.from(found[0].childNodes, safeCopy);
       });
+      const rows = replacements.at(-1).filter(node => node.nodeType === 1);
+      if (rows.length !== 13 || rows.some((row, i) => row.id !== `row-KIT-${String(i + 1).padStart(3, '0')}`)) throw Error();
+      const focused = document.activeElement.closest('details')?.id;
+      for (const row of rows) row.open = Boolean(document.getElementById(row.id)?.open);
+      sections.forEach((id, i) => document.getElementById(id).replaceChildren(...replacements[i]));
+      if (focused) document.getElementById(focused)?.querySelector('summary')?.focus({preventScroll:true});
+      main.dataset.revision = String(revision);
+      main.dataset.heartbeat = new Date(heartbeat).toISOString();
+      main.dataset.update = new Date(update).toISOString();
+      stamp.dateTime = main.dataset.update;
+      stamp.textContent = clock.format(update);
+      status.textContent = revision !== before ? 'לוח ההתקדמות עודכן.' : manual ? 'לא נמצאו שינויים במשימות.' : '';
+      filter();
     } catch {
-      if (request === current && !document.hidden) {
-        withScrollPreserved(() => recordCheck('העדכון אינו זמין כרגע. מוצג הלוח האחרון שהתקבל.', true));
-      }
+      if (!document.hidden) status.textContent = 'העדכון אינו זמין כרגע. מוצג הלוח האחרון שהתקבל.';
     } finally {
       clearTimeout(timeout);
-      if (request === current) {
-        request = undefined;
-        refresh.removeAttribute('aria-busy');
+      pending = undefined;
+      if (!document.hidden) {
+        const now = new Date();
+        check.dateTime = now.toISOString();
+        check.textContent = clock.format(now);
+        showAge();
       }
     }
   }
 
   function schedule() {
     clearInterval(timer);
-    if (document.hidden) {
-      const pending = request;
-      request = undefined;
-      pending?.abort();
-      refresh.removeAttribute('aria-busy');
-      return;
-    }
-    update();
-    timer = setInterval(update, interval);
+    clearInterval(ageTimer);
+    if (document.hidden) { pending?.abort(); return; }
+    showAge();
+    read();
+    timer = setInterval(read, period);
+    ageTimer = setInterval(showAge, 15_000);
   }
 
   refresh.hidden = false;
-  refresh.addEventListener('click', () => update(true));
+  refresh.addEventListener('click', () => read(true));
+  document.querySelector('#filters').addEventListener('change', filter);
   document.addEventListener('visibilitychange', schedule);
-  updateAge();
   schedule();
-})(120000, 300000, "https://raw.githubusercontent.com/ofirbh91/kitty-studio-progress/progress-data/", "/kitty-studio-progress/");
+})(120000, 300000, "https://raw.githubusercontent.com/ofirbh91/kitty-studio-progress/progress-data/", "changeset-001");
 })();</script></body></html>
