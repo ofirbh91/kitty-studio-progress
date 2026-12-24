@@ -1,0 +1,35 @@
+name: Kitty UAT database ping
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: github.repository == 'ofirbh91/kitty-studio-progress' && github.event.repository.private == false && github.ref == 'refs/heads/gh-pages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Check UAT database with three empty lookups
+        shell: bash
+        env:
+          UAT: ${{ secrets.KITTY_UAT_PING }}
+        run: |
+          set -euo pipefail
+          # UAT project ref and publishable key only. No privileged keys.
+          [[ "$UAT" =~ ^([a-z]{20}):(sb_publishable_[A-Za-z0-9_-]+)$ ]] || exit 1
+          ref="${BASH_REMATCH[1]}"
+          key="${BASH_REMATCH[2]}"
+          echo "::add-mask::$ref"
+          echo "::add-mask::$key"
+          # ListBuckets queries storage.buckets under anon RLS. Expect zero rows.
+          for i in 1 2 3; do
+            body=$(curl -fsS --connect-timeout 4 --max-time 10 \
+              -H "apikey: $key" -H 'Cache-Control: no-cache' \
+              "https://$ref.supabase.co/storage/v1/bucket?limit=1&search=uat-ping-$GITHUB_RUN_ID-$i")
+            [[ "$body" == '[]' ]] || { echo 'Unexpected UAT response'; exit 1; }
+          done
+          echo 'All three UAT lookups returned zero rows.'
